@@ -172,6 +172,29 @@
         { "include": "#strings" },
         { "include": "#types" },
         { "include": "#numbers" },
+        {
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.parens.begin.ridl" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.parens.end.ridl" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            {
+              "match": "([A-Za-z_][A-Za-z0-9_]*)(\\?)?(\\s*:)",
+              "captures": {
+                "1": { "name": "variable.parameter.ridl" },
+                "2": { "name": "keyword.operator.optional.ridl" },
+                "3": { "name": "punctuation.separator.type.ridl" }
+              }
+            },
+            { "include": "#types" },
+            { "match": ",", "name": "punctuation.separator.comma.ridl" }
+          ]
+        },
         { "include": "#operators" },
         {
           "match": "^(\\s*-\\s*)(stream\\s+)?(proxy\\s+)?([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\(|$|\\s)",
@@ -257,6 +280,10 @@
     },
     "types": {
       "patterns": [
+        { "match": "\\[\\]", "name": "storage.modifier.array.ridl" },
+        { "match": "<", "name": "punctuation.definition.generic.begin.ridl" },
+        { "match": "(?<!=)>", "name": "punctuation.definition.generic.end.ridl" },
+        { "match": ",", "name": "punctuation.separator.comma.ridl" },
         {
           "match": "\\b(string|bool|byte|uint|uint8|uint16|uint32|uint64|int|int8|int16|int32|int64|bigint|float32|float64|timestamp|map|any|null)\\b",
           "name": "support.type.builtin.ridl"
